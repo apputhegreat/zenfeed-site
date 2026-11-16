@@ -1,0 +1,722 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Company Pages, Newsletters, and Groups: the LinkedIn Feed Noise Nobody Filters — Zenfeed Blog</title>
+  <link rel="icon" type="image/svg+xml" href="../icon-default.svg" />
+  <link rel="canonical" href="https://zenfeed.org/blog/company-pages-newsletters-and-groups.html" />
+  <link rel="alternate" type="application/rss+xml" title="Zenfeed Blog" href="/blog/feed.xml" />
+  <meta name="description" content="Company Pages, Newsletters, and Groups all slip into a LinkedIn feed unlabeled. What Zenfeed filters today, and what it honestly doesn't yet." />
+  <meta property="og:title" content="Company Pages, Newsletters, and Groups: the LinkedIn Feed Noise Nobody Filters" />
+  <meta property="og:description" content="None of the three carry a 'Promoted' label, so none get caught by an ad filter. Here's what Zenfeed actually catches today, and what it doesn't yet." />
+  <meta property="og:type" content="article" />
+  <meta property="og:url" content="https://zenfeed.org/blog/company-pages-newsletters-and-groups.html" />
+  <meta property="og:image" content="https://zenfeed.org/assets/og/company-pages-newsletters-and-groups.png" />
+  <meta property="og:image:width" content="1200" />
+  <meta property="og:image:height" content="630" />
+  <meta name="twitter:card" content="summary_large_image" />
+  <meta name="twitter:title" content="Company Pages, Newsletters, and Groups: the LinkedIn Feed Noise Nobody Filters" />
+  <meta name="twitter:description" content="None of the three carry a 'Promoted' label, so none get caught by an ad filter. Here's what Zenfeed actually catches today, and what it doesn't yet." />
+  <meta name="twitter:image" content="https://zenfeed.org/assets/og/company-pages-newsletters-and-groups.png" />
+
+  <script type="application/ld+json">
+  {
+    "@context": "https://schema.org",
+    "@type": "BlogPosting",
+    "headline": "Company Pages, Newsletters, and Groups: the LinkedIn feed noise nobody filters",
+    "description": "Company Pages, Newsletters, and Groups all slip into a LinkedIn feed unlabeled. What Zenfeed filters today, and what it honestly doesn't yet.",
+    "datePublished": "2026-11-16",
+    "dateModified": "2026-11-16",
+    "author": { "@type": "Person", "name": "Zenfeed" },
+    "publisher": {
+      "@type": "Organization",
+      "@id": "https://zenfeed.org/#organization",
+      "name": "Zenfeed",
+      "logo": { "@type": "ImageObject", "url": "https://zenfeed.org/icon-default.svg" }
+    },
+    "mainEntityOfPage": "https://zenfeed.org/blog/company-pages-newsletters-and-groups.html",
+    "image": "https://zenfeed.org/assets/og/company-pages-newsletters-and-groups.png"
+  }
+  </script>
+
+  <script type="application/ld+json">
+  {
+    "@context": "https://schema.org",
+    "@type": "BreadcrumbList",
+    "itemListElement": [
+      {
+        "@type": "ListItem",
+        "position": 1,
+        "name": "Home",
+        "item": "https://zenfeed.org/"
+      },
+      {
+        "@type": "ListItem",
+        "position": 2,
+        "name": "Blog",
+        "item": "https://zenfeed.org/blog/"
+      },
+      {
+        "@type": "ListItem",
+        "position": 3,
+        "name": "Company Pages, Newsletters, and Groups: the LinkedIn feed noise nobody filters",
+        "item": "https://zenfeed.org/blog/company-pages-newsletters-and-groups.html"
+      }
+    ]
+  }
+  </script>
+
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=JetBrains+Mono:wght@400&family=Manrope:wght@400;500;600;700;800&family=Newsreader:ital,opsz,wght@0,6..72,400;0,6..72,500;0,6..72,600;0,6..72,700;1,6..72,400&display=swap" rel="stylesheet">
+  <style>
+    *, *::before, *::after { box-sizing: border-box; }
+
+    /* v2 "Paper" tokens. Inline copy of hub.css :root — change one, change the other. */
+    :root {
+      --paper: #fdfaf5;
+      --sand: #f4efe6;
+      --line: #e6dfd4;
+      --ink: #2e3240;
+      --muted: #5e6878;          /* 5.4:1 on paper, 4.9:1 on sand */
+      --panel: #ffffff;
+      --accent: #136cc4;         /* primary buttons only */
+      --link-rule: #b0a594;      /* body-link underline (non-text) */
+      --link-visited: #80869a;   /* visited underline (non-text) */
+      --rose: #b0667b;           /* Rest from AI marker — dots, rules, pill borders; never text */
+      --sage: #8faf98;           /* swatch dots — non-text only */
+      --slate: #7a9bb5;
+      --warm: #c4896f;
+      --gutter: 20px;
+      --font-sans:  "Manrope", -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, Helvetica, Arial, sans-serif;
+      --font-serif: "Newsreader", ui-serif, Georgia, "Times New Roman", serif;
+      --font-mono:  "JetBrains Mono", ui-monospace, "SF Mono", Menlo, Consolas, monospace;
+    }
+
+    @media (min-width: 640px) { :root { --gutter: 32px; } }
+    @media (min-width: 1024px) { :root { --gutter: 40px; } }
+
+    html { -webkit-text-size-adjust: 100%; }
+
+    body {
+      margin: 0;
+      font-family: var(--font-sans);
+      font-size: 16px;
+      background: var(--paper);
+      color: var(--ink);
+      line-height: 1.65;
+      -webkit-font-smoothing: antialiased;
+      -moz-osx-font-smoothing: grayscale;
+      overflow-wrap: break-word;
+    }
+
+    img, svg { max-width: 100%; }
+
+    /* Body links: ink, semibold, warm underline. Colour is never the only cue. */
+    a {
+      color: var(--ink);
+      font-weight: 600;
+      text-decoration: underline;
+      text-decoration-color: var(--link-rule);
+      text-decoration-thickness: 1.5px;
+      text-underline-offset: 4px;
+    }
+    a:visited { text-decoration-color: var(--link-visited); }
+    a:hover { text-decoration-color: var(--ink); }
+    a:focus-visible, button:focus-visible, pre:focus-visible {
+      outline: 2px solid var(--ink);
+      outline-offset: 3px;
+      border-radius: 4px;
+    }
+
+    .wrap {
+      width: min(1200px, calc(100% - 2 * var(--gutter)));
+      margin: 0 auto;
+    }
+
+    /* ---- nav band ----
+     * Scoped to the direct child of <body> on purpose: a bare header selector
+     * also hits <header class="masthead">, which put a sand block behind every
+     * article title. Keep the body > combinator. */
+    body > header {
+      position: relative;
+      background: var(--sand);
+      border-bottom: 1px solid var(--line);
+    }
+
+    .nav {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      flex-wrap: wrap;
+      gap: 8px 24px;
+      min-height: 68px;
+    }
+
+    .brand {
+      display: inline-flex;
+      align-items: center;
+      gap: 9px;
+      color: var(--ink);
+      text-decoration: none;
+      font-family: var(--font-serif);
+      font-size: 24px;
+      font-weight: 700;
+      line-height: 28px;
+      letter-spacing: -0.01em;
+    }
+    .brand img { width: 24px; height: 24px; flex: none; }
+
+    .nav-links {
+      display: flex;
+      align-items: center;
+      flex-wrap: wrap;
+      gap: 8px 32px;
+    }
+    .nav-links a {
+      color: var(--ink);
+      text-decoration: none;
+      font-size: 15px;
+      font-weight: 500;
+      line-height: 20px;
+    }
+    .nav-links a:hover,
+    .nav-links a[aria-current] {
+      text-decoration: underline;
+      text-decoration-color: var(--ink);
+      text-decoration-thickness: 2px;
+      text-underline-offset: 6px;
+    }
+    .nav-links a[aria-current] { font-weight: 700; }
+
+    .nav-links a.nav-cta {
+      display: inline-flex;
+      align-items: center;
+      height: 40px;
+      padding: 0 18px;
+      border: 1.5px solid var(--ink);
+      border-radius: 999px;
+      font-size: 14px;
+      font-weight: 700;
+      line-height: 18px;
+    }
+    .nav-links a.nav-cta:hover { background: var(--ink); color: #fff; text-decoration: none; }
+
+    .menu-btn {
+      display: none;
+      align-items: center;
+      gap: 8px;
+      height: 44px;
+      padding: 0 4px 0 14px;
+      border: 0;
+      border-radius: 999px;
+      background: none;
+      color: var(--ink);
+      font: 600 15px/18px var(--font-sans);
+      cursor: pointer;
+    }
+    .menu-btn svg { width: 28px; height: 28px; flex: none; }
+
+    @media (max-width: 899px) {
+      .nav { min-height: 60px; }
+      .brand { font-size: 22px; gap: 8px; }
+      .brand img { width: 22px; height: 22px; }
+      .nav-links { gap: 4px 20px; padding-bottom: 12px; }
+
+      /* With JS the links fold behind a Menu button; without it they wrap. */
+      .has-menu .nav { flex-wrap: nowrap; }
+      .has-menu .menu-btn { display: inline-flex; }
+      .has-menu .nav-links { display: none; }
+      .has-menu .nav-links.open {
+        display: flex;
+        flex-direction: column;
+        align-items: stretch;
+        gap: 0;
+        position: absolute;
+        top: 100%;
+        left: 0;
+        right: 0;
+        z-index: 20;
+        padding: 4px var(--gutter) 20px;
+        background: var(--sand);
+        border-bottom: 1px solid var(--line);
+      }
+      .has-menu .nav-links.open a:not(.nav-cta) {
+        display: flex;
+        align-items: center;
+        min-height: 48px;
+        border-bottom: 1px solid var(--line);
+        font-size: 16px;
+      }
+      .has-menu .nav-links.open a.nav-cta {
+        justify-content: center;
+        height: 48px;
+        margin-top: 16px;
+        font-size: 15px;
+      }
+    }
+
+    /* ---- article column ---- */
+    .article-wrap {
+      width: min(720px, calc(100% - 2 * var(--gutter)));
+      margin: 0 auto;
+      padding: 96px 0 120px;
+    }
+
+    /* ---- masthead: sits on --paper. No background, no border. ---- */
+    .masthead {
+      display: flex;
+      flex-direction: column;
+      gap: 22px;
+      padding-bottom: 36px;
+    }
+    .masthead > * { margin: 0; }
+    .eyebrow {
+      display: flex;
+      align-items: center;
+      gap: 10px;
+      color: var(--muted);
+      font-size: 12px;
+      font-weight: 700;
+      line-height: 16px;
+      letter-spacing: 0.14em;
+      text-transform: uppercase;
+    }
+    .eyebrow .dot { width: 7px; height: 7px; border-radius: 50%; background: var(--warm); flex: none; }
+
+    h1.title {
+      font-family: var(--font-serif);
+      font-weight: 600;
+      font-size: 60px;
+      line-height: 64px;
+      letter-spacing: -0.025em;
+    }
+
+    .dek {
+      font-family: var(--font-serif);
+      font-style: italic;
+      color: var(--muted);
+      font-size: 23px;
+      line-height: 33px;
+    }
+
+    .byline {
+      display: flex;
+      align-items: center;
+      flex-wrap: wrap;
+      gap: 4px 10px;
+      padding-top: 6px;
+      color: var(--muted);
+      font-size: 14px;
+      line-height: 18px;
+    }
+    /* The Zenfeed mark itself, same treatment as the nav brand. It is a
+     * transparent, non-circular figure — no background fill, no radius. */
+    .byline .avatar { width: 22px; height: 22px; flex: none; }
+    .byline b { color: var(--ink); font-weight: 700; }
+
+    /* ---- article body ---- */
+    main.article { display: block; padding-top: 8px; }
+    article { display: flex; flex-direction: column; gap: 24px; }
+    article > * { margin: 0; max-width: 100%; }
+    article p {
+      margin: 0;
+      font-size: 18px;
+      line-height: 31px;
+      color: var(--ink);
+    }
+    article h2 {
+      margin-top: 24px;
+      font-family: var(--font-serif);
+      font-weight: 600;
+      font-size: 34px;
+      line-height: 40px;
+      letter-spacing: -0.015em;
+      color: var(--ink);
+    }
+    article h3.kicker {
+      margin-top: 12px;
+      color: var(--muted);
+      font-size: 13px;
+      font-weight: 700;
+      line-height: 18px;
+      letter-spacing: 0.12em;
+      text-transform: uppercase;
+    }
+    article strong { color: var(--ink); font-weight: 700; }
+    article > ol, article > ul { padding-left: 24px; font-size: 18px; line-height: 31px; }
+    article > ol > li + li, article > ul > li + li { margin-top: 8px; }
+
+    .mono {
+      font-family: var(--font-mono);
+      font-size: 0.84em;
+      background: var(--sand);
+      border-radius: 6px;
+      padding: 1px 7px;
+      overflow-wrap: anywhere;
+    }
+
+    blockquote {
+      padding: 6px 0 6px 28px;
+      border-left: 3px solid var(--warm);
+      font-family: var(--font-serif);
+      font-style: italic;
+      font-size: 26px;
+      line-height: 37px;
+      color: var(--ink);
+    }
+
+    /* Note block — sand, no border. */
+    .callout {
+      padding: 22px 24px;
+      background: var(--sand);
+      border-radius: 16px;
+      font-size: 16px;
+      line-height: 27px;
+      color: var(--ink);
+    }
+    .callout .label {
+      display: block;
+      margin-bottom: 8px;
+      color: var(--muted);
+      font-size: 12px;
+      font-weight: 700;
+      line-height: 16px;
+      letter-spacing: 0.14em;
+      text-transform: uppercase;
+    }
+
+    /* ---- feature grid ---- */
+    .feature-grid { display: grid; grid-template-columns: 1fr 1fr; gap: 12px; }
+    .feature {
+      display: flex;
+      flex-direction: column;
+      gap: 6px;
+      padding: 18px 20px;
+      border-radius: 16px;
+      box-shadow: inset 0 0 0 1px var(--line);
+    }
+    .feature .k {
+      display: flex;
+      align-items: center;
+      gap: 8px;
+      color: var(--ink);
+      font-size: 15px;
+      font-weight: 700;
+      line-height: 18px;
+    }
+    .feature .k i { width: 7px; height: 7px; border-radius: 50%; flex: none; }
+    .feature p { margin: 0; color: var(--muted); font-size: 15px; line-height: 23px; }
+
+    /* ---- end of article ---- */
+    footer.end { display: flex; flex-direction: column; gap: 24px; }
+    footer.end > * { margin: 0; }
+    footer.end p.followup { color: var(--muted); font-size: 16px; line-height: 27px; }
+
+    .tags {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 8px;
+      padding-top: 24px;
+      border-top: 1px solid var(--line);
+    }
+    .tags span {
+      display: inline-flex;
+      align-items: center;
+      padding: 6px 14px;
+      border-radius: 999px;
+      box-shadow: inset 0 0 0 1px var(--line);
+      color: var(--ink);
+      font-size: 13px;
+      font-weight: 600;
+      line-height: 16px;
+    }
+
+    /* ---- prompt panel: scrolls inside its own box, never widens the page ---- */
+    .prompt-card {
+      background: var(--sand);
+      border-radius: 16px;
+      overflow: hidden;
+    }
+    .prompt-card .bar {
+      display: flex;
+      align-items: center;
+      gap: 7px;
+      padding: 12px 18px;
+      border-bottom: 1px solid var(--line);
+    }
+    .prompt-card .bar span { width: 9px; height: 9px; border-radius: 50%; background: #d9cfbf; }
+    .prompt-card .bar label {
+      margin-left: 6px;
+      color: var(--muted);
+      font-family: var(--font-mono);
+      font-size: 12px;
+      line-height: 16px;
+    }
+    .prompt-card pre {
+      margin: 0;
+      padding: 18px 20px 20px;
+      overflow-x: auto;
+      color: var(--ink);
+      font-family: var(--font-mono);
+      font-size: 14px;
+      line-height: 23px;
+      white-space: pre;
+    }
+
+    /* ---- before/after diagram ---- */
+    figure.feed-diagram { display: flex; flex-direction: column; gap: 12px; margin: 8px 0 0; }
+    .diagram-grid {
+      display: grid;
+      grid-template-columns: 1fr 1fr;
+      gap: 16px;
+      padding: 24px;
+      background: #f4f2ee;
+      border-radius: 20px;
+    }
+    .diagram-col { display: flex; flex-direction: column; gap: 8px; min-width: 0; }
+    .diagram-col-label {
+      margin-bottom: 2px;
+      color: var(--muted);
+      font-size: 11px;
+      font-weight: 700;
+      line-height: 14px;
+      letter-spacing: 0.12em;
+      text-transform: uppercase;
+    }
+    .card-full {
+      display: flex;
+      align-items: flex-start;
+      gap: 10px;
+      padding: 10px 12px;
+      background: #fff;
+      border-radius: 8px;
+      box-shadow: 0 0 0 1px rgba(140, 140, 140, 0.2);
+    }
+    .card-full .av { width: 20px; height: 20px; border-radius: 50%; flex: none; margin-top: 2px; }
+    .card-full .lines { flex: 1; min-width: 0; display: flex; flex-direction: column; gap: 5px; padding-top: 2px; }
+    .card-full .ln { height: 6px; border-radius: 3px; background: var(--line); }
+    .card-full .ln.w1 { width: 55%; }
+    .card-full .ln.w2 { width: 92%; }
+    .card-full .ln.w3 { width: 80%; }
+    .card-full .tag {
+      display: block;
+      margin-bottom: 3px;
+      color: var(--muted);
+      font-size: 10px;
+      font-weight: 700;
+      line-height: 13px;
+      letter-spacing: 0.06em;
+      text-transform: uppercase;
+    }
+    .card-bar {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      flex-wrap: wrap;
+      gap: 4px 8px;
+      min-height: 40px;
+      padding: 8px 10px 8px 12px;
+      background: #fff;
+      border-radius: 8px;
+      box-shadow: 0 0 0 1px rgba(140, 140, 140, 0.2);
+      color: var(--muted);
+      font-size: 12px;
+      font-weight: 500;
+      line-height: 16px;
+    }
+    .card-bar .undo { flex: none; color: var(--ink); font-size: 11px; font-weight: 600; line-height: 14px; }
+    /* Rest from AI bar — pink tint on white, rose pill. */
+    .card-bar.ai {
+      background: linear-gradient(rgba(224, 130, 155, 0.14), rgba(224, 130, 155, 0.14)), #fff;
+      color: #7a3f52;
+    }
+    .card-bar.ai .undo { padding: 2px 8px; border: 1px solid var(--rose); border-radius: 999px; }
+    figure.feed-diagram figcaption { color: var(--muted); font-size: 14px; line-height: 20px; }
+
+    @media (max-width: 639px) {
+      .article-wrap { padding: 40px 0 64px; }
+      .masthead { gap: 16px; padding-bottom: 34px; }
+      .eyebrow { gap: 8px; font-size: 11px; line-height: 14px; letter-spacing: 0.12em; }
+      h1.title { font-size: 38px; line-height: 42px; letter-spacing: -0.02em; }
+      .dek { font-size: 20px; line-height: 29px; }
+      .byline { gap: 4px 8px; padding-top: 0; font-size: 13px; line-height: 16px; }
+      .byline .avatar { width: 20px; height: 20px; }
+      article { gap: 22px; }
+      article p, article > ol, article > ul { font-size: 17px; line-height: 29px; }
+      article h2 { margin-top: 12px; font-size: 28px; line-height: 33px; letter-spacing: -0.01em; }
+      blockquote { padding: 4px 0 4px 18px; font-size: 22px; line-height: 31px; }
+      .callout { padding: 18px; border-radius: 14px; font-size: 15px; line-height: 25px; }
+      .callout .label { margin-bottom: 6px; font-size: 11px; line-height: 14px; }
+      .feature-grid { grid-template-columns: 1fr; gap: 10px; }
+      .feature { gap: 4px; padding: 16px 18px; border-radius: 14px; }
+      footer.end { gap: 22px; }
+      footer.end p.followup { font-size: 15px; line-height: 25px; }
+      .tags { padding-top: 20px; }
+      .tags span { min-height: 36px; }
+      .diagram-grid { gap: 10px; padding: 16px 12px; border-radius: 16px; }
+      .card-full { padding: 9px 10px; gap: 8px; }
+      .card-bar { padding: 7px 9px; }
+      figure.feed-diagram figcaption { font-size: 13px; line-height: 19px; }
+      .prompt-card pre { padding: 16px 18px 18px; font-size: 13px; line-height: 21px; }
+    }
+
+    /* ---- site footer ----
+     * Scoped to body > footer: posts also contain <footer class="end"> inside
+     * the article, which must not pick up the sand band. */
+    body > footer {
+      background: var(--sand);
+      border-top: 1px solid var(--line);
+      padding: 36px 0;
+    }
+
+    .footer-row {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      flex-wrap: wrap;
+      gap: 16px 24px;
+    }
+    .footer-id { display: flex; align-items: center; flex-wrap: wrap; gap: 8px 24px; }
+    .footer-id .brand { font-size: 20px; line-height: 24px; gap: 8px; }
+    .footer-id .brand img { width: 20px; height: 20px; }
+    .footer-copy { margin: 0; color: var(--muted); font-size: 14px; line-height: 20px; }
+
+    .footer-links { display: flex; flex-wrap: wrap; gap: 8px 28px; }
+    .footer-links a {
+      color: var(--ink);
+      font-size: 14px;
+      font-weight: 500;
+      line-height: 18px;
+      text-decoration: none;
+    }
+    .footer-links a:hover { text-decoration: underline; text-decoration-color: var(--ink); }
+
+    @media (max-width: 639px) {
+      body > footer { padding: 32px 0 40px; }
+      .footer-row { flex-direction: column; align-items: stretch; gap: 20px; }
+      .footer-id { display: contents; }
+      .footer-id .brand { order: 1; }
+      .footer-links { order: 2; display: grid; grid-template-columns: repeat(3, 1fr); gap: 4px 0; }
+      .footer-links a { display: flex; align-items: center; min-height: 44px; font-size: 15px; }
+      .footer-copy { order: 3; font-size: 13px; line-height: 16px; }
+    }
+
+    @media (prefers-reduced-motion: reduce) {
+      * { transition: none !important; }
+    }
+  </style>
+</head>
+<body>
+  <header>
+    <div class="wrap nav">
+      <a class="brand" href="../">
+        <img src="../icon-default.svg" alt="" width="24" height="24" />
+        Zenfeed
+      </a>
+      <button class="menu-btn" type="button" aria-expanded="false" aria-controls="site-nav">
+        Menu
+        <svg viewBox="0 0 28 28" aria-hidden="true"><path d="M7 10h14M7 18h14" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round"/></svg>
+      </button>
+      <nav id="site-nav" class="nav-links" aria-label="Site">
+        <a href="../compare/">Compare</a>
+        <a href="../guides/">Guides</a>
+        <a href="../blog/" aria-current="page">Blog</a>
+        <a href="../roadmap.html">Roadmap</a>
+        <a href="../support.html">Support</a>
+        <a class="nav-cta" href="https://chromewebstore.google.com/detail/zenfeed-%E2%80%94-linkedin-x-feed/bampjhekncompippfdbeglaohbhkopan" target="_blank" rel="noopener">Add to Chrome</a>
+      </nav>
+    </div>
+    <script>
+      (function () {
+        var btn = document.querySelector(".menu-btn"), nav = document.getElementById("site-nav");
+        if (!btn || !nav) return;
+        document.documentElement.classList.add("has-menu");
+        btn.addEventListener("click", function () {
+          var open = btn.getAttribute("aria-expanded") !== "true";
+          btn.setAttribute("aria-expanded", String(open));
+          nav.classList.toggle("open", open);
+        });
+      })();
+    </script>
+  </header>
+
+  <div class="article-wrap">
+    <header class="masthead">
+      <p class="eyebrow"><span class="dot"></span> FEED HYGIENE · 5 MIN READ · NOVEMBER 16, 2026</p>
+      <h1 class="title">Company Pages, Newsletters, and Groups: the LinkedIn feed noise nobody filters</h1>
+      <p class="dek">None of the three carry a "Promoted" label, so none of them trip an ad filter. Here's what that noise actually is, what Zenfeed catches today, and what it honestly doesn't yet.</p>
+      <div class="byline">
+        <img class="avatar" src="../icon-default.svg" alt="" />
+        <span><b>Zenfeed</b> — built by one person</span>
+        <span class="sep">·</span>
+        <span>Live on the Chrome Web Store</span>
+      </div>
+    </header>
+
+    <main class="article">
+      <article>
+
+        <p>I wrote before about <a href="./what-actually-clutters-a-linkedin-feed-in-2026.html">what actually clutters a LinkedIn feed in 2026</a>, and most of that post was about things with a label: promoted posts, "People you may know," the kind of noise an ad filter was always going to catch eventually. Three other things kept showing up in my own feed that I didn't dig into then, because none of them are ads and none of them announce themselves as noise. They just look like a normal post from a person, right up until you notice the byline isn't a person at all.</p>
+
+        <h2>What are Company Pages, Newsletters, and Groups doing in a personal feed?</h2>
+        <p>They're organization, publication, and community accounts, and LinkedIn mixes posts from all three into your main feed as if a person you follow had posted them. A Company Page post, a newsletter issue, and a Group post can all land in your feed with the same card layout as a real update from someone you know.</p>
+
+        <p>A Company Page is a brand, employer, or school account — the posts are corporate updates, hiring announcements, "excited to share" company news. A Showcase Page is a sub-brand under a Company Page and shares the same URL pattern, so it behaves the same way in a feed. A newsletter is LinkedIn's built-in publication format: when someone you follow puts out a new issue, it shows up as a full card in your feed, separate from whatever that person actually wrote themselves that day. And a Group post is content from a community you joined, surfaced in your main feed instead of staying on the group's own page, where you'd have to go looking for it.</p>
+
+        <p>None of that is spam, exactly. A company you follow on purpose, a newsletter you subscribed to, a group you joined — you asked for all three, at some point. The problem is the same one ads create: it's more feed, competing for the same scroll, for a post from someone you actually follow.</p>
+
+        <h2>Does Zenfeed filter any of these today?</h2>
+        <p>One of the three. Turning on "Hide company pages" in the LinkedIn tab collapses Company, Showcase, and School Page posts. Newsletters and Groups don't have a dedicated filter yet — this post is as much an honest status update as it is a complaint about feed noise.</p>
+
+        <h3 class="kicker">Why company pages were solvable, structurally</h3>
+        <p>Detection works by checking a single link: the first anchor in the post that wraps an avatar image, which is structurally the author's byline on every LinkedIn post. If that link points at <span class="mono">/company/</span> or <span class="mono">/school/</span> instead of a personal <span class="mono">/in/</span> profile, the post is from an organization, not a person, and it gets collapsed the same way a promoted post does. Checking only that first byline anchor — not any <span class="mono">/company/</span> link anywhere on the card — matters more than it sounds like it should: a post that simply mentions or links to a company further down, in the body or a shared article preview, isn't the byline, and shouldn't be treated like one. It's off by default, same as suggested-content filtering, because it's a content-type choice rather than an unambiguous label, and a wrong call on day one costs more trust than a miss does.</p>
+
+        <p>Newsletters and Groups don't have that same clean signal. A newsletter issue and a Group post both render inside the ordinary feed-card structure LinkedIn uses for ordinary posts — there isn't a stable link pattern to check the way <span class="mono">/company/</span> gives us for organization pages. Building that detection with enough confidence not to occasionally hide a real post from a real person is a harder problem than the one Company Pages turned out to be, and it isn't solved yet. I'd rather say that plainly than describe it as coming "soon."</p>
+
+        <div class="callout">
+          <span class="label">Honest status, as of version 1.3.0</span>
+          Hides today: Company, Showcase, and School Page posts, via the LinkedIn tab's "Hide company pages" toggle (off by default). Doesn't hide, structurally: Newsletter issues and Group posts. The workaround in the meantime is the same custom keyword list that handles everything else Zenfeed doesn't have a dedicated toggle for — add a newsletter's or group's name to your Hide list and matching posts get blocked the same way any other keyword match does.
+        </div>
+
+        <p>That workaround is a real tool, not a consolation prize — the keyword list matches case-insensitively and whole-word, so "Acme Weekly" in your Hide list catches that newsletter without catching every unrelated mention of the word "acme." It's just a different mechanism than a structural filter: it depends on you noticing the name and typing it in, rather than Zenfeed recognizing the shape of a newsletter card on its own.</p>
+
+        <footer class="end">
+          <p class="signoff">Ads got a label a long time ago, which is exactly why they were the easiest kind of feed noise to go after first. Company Pages, Newsletters, and Groups never got one, and they don't all fail the same test a label-based filter would use. One of them did turn out to have a reliable structural tell. The other two, honestly, are still an open problem.</p>
+          <p class="followup">If a newsletter or a Group keeps showing up in your feed and the keyword workaround isn't cutting it, I'd like to hear the specific case — what it looks like, how often it shows up. That's the kind of detail that turns "someday" into an actual fix.</p>
+          <div class="tags">
+            <span>Feed Hygiene</span>
+            <span>LinkedIn</span>
+            <span>Company Pages</span>
+            <span>Custom Keywords</span>
+            <span>Building in Public</span>
+          </div>
+        </footer>
+
+      </article>
+    </main>
+  </div>
+
+  <footer>
+    <div class="wrap footer-row">
+      <div class="footer-id">
+        <a class="brand" href="../">
+          <img src="../icon-default.svg" alt="" width="20" height="20" />
+          Zenfeed
+        </a>
+        <p class="footer-copy">&copy; 2026 Zenfeed. Made for calmer feeds.</p>
+      </div>
+      <nav class="footer-links" aria-label="Footer">
+        <a href="../privacy.html">Privacy</a>
+        <a href="../support.html">Support</a>
+        <a href="../roadmap.html">Roadmap</a>
+        <a href="../compare/">Compare</a>
+        <a href="../blog/">Blog</a>
+        <a href="../guides/">Guides</a>
+        <a href="/blog/feed.xml">RSS</a>
+      </nav>
+    </div>
+  </footer>
+</body>
+</html>

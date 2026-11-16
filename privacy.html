@@ -143,7 +143,7 @@
         This page explains what the extension can see, what it stores, and what it does not do.
         For help, bug reports, or false-positive reports, visit the <a href="support.html">support page</a>.
       </p>
-      <p class="updated">Last updated July 30, 2026</p>
+      <p class="updated">Last updated November 16, 2026</p>
     </div>
   </div>
 
@@ -169,7 +169,7 @@
       <h2>What Zenfeed does</h2>
       <p>
         Zenfeed reads supported feed surfaces in your browser and applies local rules to hide or collapse
-        matching feed items. Current supported surfaces are LinkedIn feed pages and X/twitter.com home timelines, both active as soon as you install, plus YouTube's Home, Subscriptions, and Search pages once you turn YouTube filtering on in the popup. Current rules include promoted or ad labels, suggested content labels, Company/Showcase/School Page detection, the YouTube Shorts shelf, custom keywords,
+        matching feed items. Current supported surfaces are LinkedIn feed pages and X/twitter.com home timelines, both active as soon as you install, plus YouTube's Home, Subscriptions, and Search pages once you turn YouTube filtering on in the popup. Each site has its own settings. Current rules include ads and paid upsell prompts, suggested content labels, Company/Showcase/School Page detection (LinkedIn), Grok posts (X), the Shorts shelf (YouTube), your Hide and Show keyword lists,
         and the timed Rest from AI mode.
       </p>
       <p>
@@ -178,7 +178,7 @@
         enabled filters.
       </p>
       <p class="muted">
-        On LinkedIn and X, Zenfeed replaces a matched feed item with a small restore bar so you can show it again. On YouTube, matched videos are blurred in place instead, so the grid keeps its shape, and you can unblur one at any time.
+        On LinkedIn and X, Zenfeed replaces a matched feed item with a small restore bar so you can show it again. On YouTube, matched videos are blurred in place instead, so the grid keeps its shape, and you can unblur one at any time. If you switch off "Collapse posts" or "Blur videos" for a site, matched items are removed from view on that site instead. Nothing is deleted from LinkedIn, X, or YouTube; the change only affects what your browser shows.
       </p>
     </section>
 
@@ -194,6 +194,12 @@
       <p class="muted">
         Zenfeed does not send, sell, rent, or share supported-page content, custom keywords,
         extension settings, or local hidden-count state with the developer or any third party.
+      </p>
+      <p class="muted">
+        Zenfeed opens two pages of its own. A welcome page, bundled inside the extension, opens once when
+        you first install it. A short page on zenfeed.org opens when you remove Zenfeed. Neither one
+        receives your settings, keywords, or feed content. Links in the popup, such as "Buy me a pizza",
+        open an ordinary web page only when you click them.
       </p>
     </section>
 
@@ -215,8 +221,8 @@
         <div class="permission-row">
           <strong>storage</strong>
           <p class="muted">
-            Used to save your local settings, such as enabled filters, custom keywords, collapse mode,
-            Rest from AI timer state, and local hidden-count state.
+            Used to save your local settings, such as each site's enabled filters, your Hide and Show keywords,
+            collapse mode, Rest from AI timer state, and local hidden counts.
           </p>
         </div>
         <div class="permission-row">
@@ -241,17 +247,14 @@
       <h2>What is stored locally</h2>
       <p>Zenfeed stores settings in <code>chrome.storage.local</code> on your device. This can include:</p>
       <ul>
-        <li>Whether promoted/ad filtering is enabled.</li>
-        <li>Whether suggested-content filtering is enabled.</li>
-        <li>Whether Shorts-shelf filtering is enabled (YouTube).</li>
-        <li>Whether Company/Showcase/School Page filtering is enabled (LinkedIn).</li>
-        <li>Your custom keyword list.</li>
-        <li>Collapse mode preference.</li>
+        <li>Which filters are on for each site: ads and upsells, suggested posts, Company Pages (LinkedIn), Grok posts (X), and the Shorts shelf (YouTube).</li>
+        <li>Whether each site collapses or blurs matched items, or removes them.</li>
+        <li>Your Hide keyword list and your Show keyword list.</li>
         <li>Rest from AI active state, end time, and selected duration.</li>
-        <li>Local hidden-count values used by the popup UI.</li>
+        <li>Hidden counts shown in the popup: a running total per site, and today's count per site and filter. These are numbers only.</li>
       </ul>
       <p class="muted">
-        Zenfeed does not store a copy of your feed, your messages, your contacts, or your LinkedIn/X/YouTube account credentials.
+        Zenfeed does not store a copy of your feed, which posts it hid, your messages, your contacts, or your LinkedIn/X/YouTube account credentials.
         Local settings remain on your device until you change them, clear extension data, or remove the extension.
       </p>
     </section>
