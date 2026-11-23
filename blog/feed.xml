@@ -5,8 +5,16 @@
     <link>https://zenfeed.org/blog/</link>
     <description>Build logs and notes from building Zenfeed, a Chrome extension that declutters LinkedIn, X, and YouTube feeds.</description>
     <language>en</language>
-    <lastBuildDate>Mon, 16 Nov 2026 00:00:00 GMT</lastBuildDate>
+    <lastBuildDate>Mon, 23 Nov 2026 00:00:00 GMT</lastBuildDate>
     <atom:link href="https://zenfeed.org/blog/feed.xml" rel="self" type="application/rss+xml" />
+    <item>
+      <title>Forest gamifies staying off your phone. Does that build a habit, or just a streak?</title>
+      <link>https://zenfeed.org/blog/does-gamifying-focus-actually-work.html</link>
+      <guid isPermaLink="true">https://zenfeed.org/blog/does-gamifying-focus-actually-work.html</guid>
+      <pubDate>Mon, 23 Nov 2026 00:00:00 GMT</pubDate>
+      <description>Forest gamifies staying off your phone with a growing virtual tree. What the evidence says about whether that builds a habit, and how Zenfeed differs.</description>
+      <enclosure url="https://zenfeed.org/assets/og/does-gamifying-focus-actually-work.png" length="42202" type="image/png" />
+    </item>
     <item>
       <title>Company Pages, Newsletters, and Groups: the LinkedIn feed noise nobody filters</title>
       <link>https://zenfeed.org/blog/company-pages-newsletters-and-groups.html</link>
