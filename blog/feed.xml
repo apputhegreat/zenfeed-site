@@ -5,8 +5,24 @@
     <link>https://zenfeed.org/blog/</link>
     <description>Build logs and notes from building Zenfeed, a Chrome extension that declutters LinkedIn, X, and YouTube feeds.</description>
     <language>en</language>
-    <lastBuildDate>Mon, 23 Nov 2026 00:00:00 GMT</lastBuildDate>
+    <lastBuildDate>Mon, 07 Dec 2026 00:00:00 GMT</lastBuildDate>
     <atom:link href="https://zenfeed.org/blog/feed.xml" rel="self" type="application/rss+xml" />
+    <item>
+      <title>Notification batching and notification blocking solve two different problems</title>
+      <link>https://zenfeed.org/blog/notification-batching-vs-notification-blocking.html</link>
+      <guid isPermaLink="true">https://zenfeed.org/blog/notification-batching-vs-notification-blocking.html</guid>
+      <pubDate>Mon, 07 Dec 2026 00:00:00 GMT</pubDate>
+      <description>Batching and blocking notifications get recommended like the same fix for too many pings. They solve different problems, and neither touches what&apos;s in the feed.</description>
+      <enclosure url="https://zenfeed.org/assets/og/notification-batching-vs-notification-blocking.png" length="31319" type="image/png" />
+    </item>
+    <item>
+      <title>What the dead internet theory gets right about a feed, and what it gets wrong</title>
+      <link>https://zenfeed.org/blog/what-the-dead-internet-theory-gets-right-about-a-feed.html</link>
+      <guid isPermaLink="true">https://zenfeed.org/blog/what-the-dead-internet-theory-gets-right-about-a-feed.html</guid>
+      <pubDate>Mon, 30 Nov 2026 00:00:00 GMT</pubDate>
+      <description>I tested the dead internet theory against one real feed for a week — not the posts this time, but the comments underneath them.</description>
+      <enclosure url="https://zenfeed.org/assets/og/what-the-dead-internet-theory-gets-right-about-a-feed.png" length="33124" type="image/png" />
+    </item>
     <item>
       <title>Forest gamifies staying off your phone. Does that build a habit, or just a streak?</title>
       <link>https://zenfeed.org/blog/does-gamifying-focus-actually-work.html</link>

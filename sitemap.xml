@@ -26,7 +26,7 @@
   </url>
   <url>
     <loc>https://zenfeed.org/blog/</loc>
-    <lastmod>2026-11-23</lastmod>
+    <lastmod>2026-11-30</lastmod>
     <changefreq>weekly</changefreq>
     <priority>0.6</priority>
   </url>
@@ -117,6 +117,18 @@
   <url>
     <loc>https://zenfeed.org/blog/does-gamifying-focus-actually-work.html</loc>
     <lastmod>2026-11-23</lastmod>
+    <changefreq>monthly</changefreq>
+    <priority>0.6</priority>
+  </url>
+  <url>
+    <loc>https://zenfeed.org/blog/what-the-dead-internet-theory-gets-right-about-a-feed.html</loc>
+    <lastmod>2026-11-30</lastmod>
+    <changefreq>monthly</changefreq>
+    <priority>0.6</priority>
+  </url>
+  <url>
+    <loc>https://zenfeed.org/blog/notification-batching-vs-notification-blocking.html</loc>
+    <lastmod>2026-12-07</lastmod>
     <changefreq>monthly</changefreq>
     <priority>0.6</priority>
   </url>
